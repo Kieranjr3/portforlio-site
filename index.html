@@ -1,10 +1,3 @@
-<?php
-session_start();
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-$status = $_GET['status'] ?? '';
-?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -132,16 +125,12 @@ $status = $_GET['status'] ?? '';
     <section id="contact" class="section contact-section">
       <div class="wrap contact-grid">
         <div class="contact-copy"><div class="section-heading"><p class="command-label"><span class="prompt-mark">&gt;</span> contact</p><span class="section-index">05 / SAY HELLO</span></div><h2>Let’s make<br><span>systems safer.</span></h2><p>For questions about my projects, security labs, or potential collaborations, send me a message.</p><a class="email-link" href="mailto:philipsrex7@gmail.com">philipsrex7@gmail.com <span aria-hidden="true">↗</span></a><div class="social-links"><a href="https://tryhackme.com/p/kieranjr" target="_blank" rel="noopener noreferrer">TryHackMe <span aria-hidden="true">↗</span></a><a href="https://github.com/kieranjr" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div>
-        <div class="contact-form-wrap">
-          <?php if ($status === 'sent'): ?><p class="form-alert success" role="status">Thanks — your message is on its way.</p><?php elseif ($status === 'error'): ?><p class="form-alert error" role="alert">Something went wrong. Please check your details and try again.</p><?php endif; ?>
-          <form action="submit.php" method="post" class="contact-form">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-            <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
-            <label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Jane Smith">
-            <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="jane@example.com">
-            <label for="message">A little about your project</label><textarea id="message" name="message" rows="4" maxlength="5000" required placeholder="What would you like to discuss?"></textarea>
-            <button class="button button-primary" type="submit"><span class="prompt-mark">$</span> Send message <span aria-hidden="true">↗</span></button>
-          </form>
+        <div class="contact-email-card">
+          <p class="command-label"><span class="prompt-mark">$</span> open_email</p>
+          <h3 class="contact-email-title">Ready to talk?</h3>
+          <p class="contact-email-copy">Open a new email to discuss projects, security labs, or collaboration.</p>
+          <a class="button button-primary contact-email-button" href="mailto:philipsrex7@gmail.com?subject=Portfolio%20inquiry"><span class="prompt-mark">$</span> Email me <span aria-hidden="true">↗</span></a>
+          <p class="contact-email-address">Your mail app will open a new message to <span>philipsrex7@gmail.com</span>.</p>
         </div>
       </div>
     </section>
