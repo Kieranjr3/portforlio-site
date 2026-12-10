@@ -1,6 +1,19 @@
 # Portfolio site
 
-A responsive, job-search portfolio for Sai Sai Oo Thar, built with HTML, CSS, and vanilla JavaScript. It presents cybersecurity and backend-development foundations, selected projects, education, and direct résumé and contact links.
+A responsive, job-search portfolio for Sai Sai Oo Thar, built with HTML, CSS, and vanilla JavaScript. It presents cybersecurity and backend-development foundations, selected projects, education, and direct résumé and contact links across separate pages.
+
+## Update the site
+
+Each main section is a standalone page in the repository root:
+
+- `index.html` — home page
+- `about.html` — background and approach
+- `skills.html` — technical toolkit
+- `projects.html` — project write-ups
+- `education.html` — education and training
+- `contact.html` — contact details
+
+Edit the relevant HTML file to update its copy. Shared styling lives in `assets/css/style.css`, and navigation/theme behavior lives in `assets/js/main.js`.
 
 ## Publish with GitHub Pages
 
