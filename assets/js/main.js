@@ -28,7 +28,9 @@ const setTheme = (theme) => {
   document.body.dataset.theme = theme;
   const isDark = theme === 'dark';
   themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-  themeColor?.setAttribute('content', isDark ? '#111522' : '#f6f7fb');
+  const themeIcon = themeButton?.querySelector('span');
+  if (themeIcon) themeIcon.textContent = isDark ? '☼' : '◐';
+  themeColor?.setAttribute('content', isDark ? '#070b12' : '#f3f7f6');
   try { localStorage.setItem('portfolio-theme', theme); } catch {}
 };
 
