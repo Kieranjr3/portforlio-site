@@ -1,6 +1,6 @@
 # Portfolio site
 
-A responsive static portfolio for Sai Sai Oo Thar, built with HTML, CSS, and vanilla JavaScript. It highlights authorized red-team practice, backend development foundations, projects, and training.
+A responsive, job-search portfolio for Sai Sai Oo Thar, built with HTML, CSS, and vanilla JavaScript. It presents cybersecurity and backend-development foundations, selected projects, education, and direct résumé and contact links.
 
 ## Publish with GitHub Pages
 
@@ -26,4 +26,3 @@ Then open <http://127.0.0.1:8000>.
 
 - Review the CV, contact email, project descriptions, and links to make sure you want them public.
 - Update the project links when you have repositories to share.
-- The Yangon clock uses the browser's `Asia/Yangon` time-zone data.
