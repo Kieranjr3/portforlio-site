@@ -13,7 +13,7 @@ Each main section is a standalone page in the repository root:
 - `education.html` — education and training
 - `contact.html` — contact details
 
-Edit the relevant HTML file to update its copy. Shared styling lives in `assets/css/style.css`, and navigation/theme behavior lives in `assets/js/main.js`.
+Edit the relevant HTML file to update its copy. Shared styling lives in `assets/css/style.css`, and navigation behavior lives in `assets/js/main.js`.
 
 ## Publish with GitHub Pages
 

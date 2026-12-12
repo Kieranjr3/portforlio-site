@@ -1,7 +1,5 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
-const themeButton = document.querySelector('.theme-toggle');
-const themeColor = document.querySelector('meta[name="theme-color"]');
 
 menuButton?.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
@@ -24,22 +22,22 @@ navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click',
   menuButton?.setAttribute('aria-label', 'Open navigation');
 }));
 
-const setTheme = (theme) => {
-  document.body.dataset.theme = theme;
-  const isDark = theme === 'dark';
-  themeButton?.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-  const themeIcon = themeButton?.querySelector('span');
-  if (themeIcon) themeIcon.textContent = isDark ? '☼' : '◐';
-  themeColor?.setAttribute('content', isDark ? '#070b12' : '#f3f7f6');
-  try { localStorage.setItem('portfolio-theme', theme); } catch {}
+// Start fetching local pages as soon as a visitor points to or focuses a link.
+// This keeps the normal browser navigation and works without a framework.
+const prefetchedPages = new Set();
+const prefetchPage = (link) => {
+  const url = new URL(link.href, window.location.href);
+  if (url.origin !== window.location.origin || !url.pathname.endsWith('.html') || prefetchedPages.has(url.href)) return;
+  prefetchedPages.add(url.href);
+  const prefetch = document.createElement('link');
+  prefetch.rel = 'prefetch';
+  prefetch.href = url.href;
+  document.head.append(prefetch);
 };
 
-let savedTheme = null;
-try { savedTheme = localStorage.getItem('portfolio-theme'); } catch {}
-if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
-
-themeButton?.addEventListener('click', () => {
-  setTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+  link.addEventListener('pointerenter', () => prefetchPage(link), { once: true });
+  link.addEventListener('focus', () => prefetchPage(link), { once: true });
 });
 
 const year = document.querySelector('#year');
